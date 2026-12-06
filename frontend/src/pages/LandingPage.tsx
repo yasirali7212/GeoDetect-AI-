@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Layers, Cpu, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { LOVEDA_CLASSES, MODEL_SPECS } from "@/utils/constants";
+import { LOVEDA_CLASSES } from "@/utils/constants";
 import type { ExampleShowcase } from "@/types/segmentation";
 import { cn } from "@/utils/cn";
 
@@ -52,14 +52,14 @@ export function LandingPage() {
       <section className="border-b border-[rgba(237,237,237,0.08)] reticle-grid">
         <div className="mx-auto grid max-w-[1440px] gap-10 px-6 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:py-24">
           <div>
-            <p className="font-mono text-[12px] text-[#85858b] tabular-nums">
-              LoveDA semantic segmentation · ResNet18UNet · 512 × 512 RGB
+            <p className="font-mono text-[12px] text-[#85858b]">
+              Aerial & satellite land-use segmentation
             </p>
             <h1 className="mt-4 text-[36px] font-medium leading-[1.08] tracking-[-0.025em] text-[#ededed] sm:text-[52px]">
               Satellite land-cover segmentation, measured to the pixel
             </h1>
             <p className="mt-5 max-w-[36rem] text-[17px] leading-[1.6] text-[#a1a1a6]">
-              Upload overhead RGB imagery to generate a seven-class land-use map, inspect a blended terrain overlay, and quantify area coverage percentages through our GPU inference endpoint.
+              Upload overhead RGB imagery to generate a seven-class land-use map, inspect a blended terrain overlay, and quantify area coverage percentages.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -69,33 +69,12 @@ export function LandingPage() {
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                 </Button>
               </Link>
-              <Link to="/model">
+              <Link to="/dashboard">
                 <Button variant="secondary" size="lg">
-                  Model specifications
+                  Open workspace
                 </Button>
               </Link>
             </div>
-
-            <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-[rgba(237,237,237,0.08)] pt-6 max-w-[460px]">
-              <div>
-                <dt className="text-[12px] text-[#85858b]">Val mIoU</dt>
-                <dd className="mt-1 font-mono text-[20px] font-medium text-[#ededed] tabular-nums">
-                  {MODEL_SPECS.bestValMiouPct}%
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[12px] text-[#85858b]">Val pixel acc</dt>
-                <dd className="mt-1 font-mono text-[20px] font-medium text-[#ededed] tabular-nums">
-                  {MODEL_SPECS.valPixelAccuracyPct}%
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[12px] text-[#85858b]">Classes</dt>
-                <dd className="mt-1 font-mono text-[20px] font-medium text-[#ededed] tabular-nums">
-                  {MODEL_SPECS.numClasses}
-                </dd>
-              </div>
-            </dl>
           </div>
 
           <Card className="overflow-hidden bg-[#19191b]">
@@ -113,7 +92,7 @@ export function LandingPage() {
                         : "text-[#85858b] hover:text-[#ededed]",
                     )}
                   >
-                    {idx === 0 ? "Urban #3514" : "Rural #2522"}
+                    {idx === 0 ? "Urban scene" : "Rural watershed"}
                   </button>
                 ))}
               </div>
@@ -142,7 +121,7 @@ export function LandingPage() {
                 {currentImgSrc ? (
                   <img
                     src={currentImgSrc}
-                    alt={`${currentExample?.label ?? "Sample"} ${layer} output`}
+                    alt={`${selectedIdx === 0 ? "Urban" : "Rural"} satellite ${layer} sample`}
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -154,9 +133,9 @@ export function LandingPage() {
 
               <div className="flex flex-col justify-between p-4">
                 <div>
-                  <p className="text-[12px] text-[#85858b]">Checkpoint preview</p>
+                  <p className="text-[12px] text-[#85858b]">Sample breakdown</p>
                   <p className="mt-1 text-[13px] font-medium text-[#ededed]">
-                    {currentExample?.label ?? "LoveDA validation tile"}
+                    {selectedIdx === 0 ? "Urban district" : "Rural watershed"}
                   </p>
 
                   <div className="mt-4 space-y-2.5">
@@ -190,7 +169,7 @@ export function LandingPage() {
 
                 <p className="mt-4 border-t border-[rgba(237,237,237,0.08)] pt-3 font-mono text-[11px] text-[#85858b] tabular-nums">
                   {currentExample
-                    ? `${currentExample.dimensions.width} × ${currentExample.dimensions.height} px · Real checkpoint output`
+                    ? `${currentExample.dimensions.width} × ${currentExample.dimensions.height} px`
                     : "1024 × 1024 px"}
                 </p>
               </div>
@@ -202,10 +181,10 @@ export function LandingPage() {
       <section className="mx-auto max-w-[1440px] px-6 py-16">
         <div className="max-w-xl">
           <h2 className="text-[24px] font-medium tracking-[-0.02em] text-[#ededed]">
-            How the segmentation pipeline runs
+            How the analysis works
           </h2>
           <p className="mt-2 text-[14px] leading-6 text-[#a1a1a6]">
-            Each uploaded scene passes through deterministic preprocessing, GPU inference on Modal, and pixel-level post-processing.
+            Each uploaded scene is standardized, segmented across seven land-cover classes, and summarized by area percentage.
           </p>
         </div>
 
@@ -213,18 +192,18 @@ export function LandingPage() {
           {[
             {
               icon: Layers,
-              title: "RGB preprocessing",
-              body: "Uploaded images are converted to RGB, resized to 512 × 512, and normalized with ImageNet channel statistics.",
+              title: "Image preparation",
+              body: "Uploaded imagery is validated, converted to RGB, and prepared for pixel-level segmentation.",
             },
             {
               icon: Cpu,
-              title: "ResNet18UNet inference",
-              body: "A scale-to-zero Modal GPU container loads the trained checkpoint once on boot and predicts logits across seven classes.",
+              title: "Semantic segmentation",
+              body: "Cloud GPU inference classifies each pixel into Background, Building, Road, Water, Barren, Forest, or Agriculture.",
             },
             {
               icon: BarChart3,
               title: "Area distribution",
-              body: "Logits are upsampled back to original resolution, colored with the LoveDA palette, and summed over valid pixels.",
+              body: "Predictions are restored to the original resolution, rendered as a color overlay, and tallied per class.",
             },
           ].map((item) => (
             <Card key={item.title} className="p-5">
@@ -240,9 +219,9 @@ export function LandingPage() {
         <Card className="mt-10 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h3 className="text-[15px] font-medium text-[#ededed]">LoveDA land-use palette</h3>
+              <h3 className="text-[15px] font-medium text-[#ededed]">Land-use classes</h3>
               <p className="mt-1 text-[13px] text-[#a1a1a6]">
-                Seven semantic classes returned by the API; ignore index 7 is excluded from percentages.
+                Color palette used across segmentation maps and area breakdowns.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

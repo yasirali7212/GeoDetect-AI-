@@ -84,7 +84,7 @@ export function DropzonePanel({
                   onLoadSample("/examples/loveda_urban_sample_original.png", "loveda_urban_sample.png")
                 }
               >
-                Use LoveDA urban sample
+                Use urban sample
               </Button>
               <Button
                 variant="secondary"
@@ -94,7 +94,7 @@ export function DropzonePanel({
                   onLoadSample("/examples/loveda_rural_sample_original.png", "loveda_rural_sample.png")
                 }
               >
-                Use LoveDA rural sample
+                Use rural sample
               </Button>
             </div>
           </div>
@@ -142,7 +142,7 @@ export function DropzonePanel({
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[#85858b]">Model input</dt>
+                  <dt className="text-[#85858b]">Processing size</dt>
                   <dd className="font-mono text-[#a1a1a6] tabular-nums">512 × 512 RGB</dd>
                 </div>
               </dl>

@@ -31,13 +31,11 @@ async function fetchWithTimeout(
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {
       throw new ApiError(
-        "Request timed out while waiting for the Modal GPU container. If the container was scaled to zero, retry in a few seconds.",
+        "Request timed out while processing the image. Please retry in a few seconds.",
         408,
       );
     }
-    throw new ApiError(
-      "Could not reach the segmentation API. Verify VITE_API_BASE_URL and confirm the Modal endpoint is deployed and allowing this origin.",
-    );
+    throw new ApiError("Unable to reach the analysis service right now. Please try again.");
   } finally {
     window.clearTimeout(timer);
   }
@@ -55,13 +53,13 @@ async function parseErrorDetail(response: Response): Promise<string> {
   } catch {
     // Ignore non-JSON error bodies
   }
-  return `API request failed with status ${response.status}.`;
+  return `Request failed with status ${response.status}.`;
 }
 
 export async function checkApiHealth(): Promise<HealthResponse> {
   const baseUrl = getApiBaseUrl();
   if (!baseUrl) {
-    throw new ApiError("VITE_API_BASE_URL is not configured.");
+    throw new ApiError("Analysis endpoint is not configured.");
   }
 
   const response = await fetchWithTimeout(
@@ -87,9 +85,7 @@ export async function predictSegmentation(
 ): Promise<PredictionResponse> {
   const baseUrl = getApiBaseUrl();
   if (!baseUrl) {
-    throw new ApiError(
-      "VITE_API_BASE_URL is not set. Add your Modal API URL to frontend/.env and restart the dev server.",
-    );
+    throw new ApiError("Analysis endpoint is not configured.");
   }
 
   const formData = new FormData();
@@ -112,7 +108,7 @@ export async function predictSegmentation(
 
   const data = (await response.json()) as PredictionResponse;
   if (!data.success || !data.segmentation_image || !data.overlay_image) {
-    throw new ApiError("Received an incomplete prediction payload from the API.");
+    throw new ApiError("Received an incomplete analysis response.");
   }
 
   return data;

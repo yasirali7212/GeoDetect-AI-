@@ -43,7 +43,7 @@ export function ResultsPage({ record }: ResultsPageProps) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-mono text-[12px] text-[#85858b]">
-            {result.model_info.architecture} · {result.model_info.device}
+            Land-use segmentation report
           </p>
           <h1 className="mt-1 text-[28px] font-medium tracking-[-0.02em] text-[#ededed]">
             {fileName}

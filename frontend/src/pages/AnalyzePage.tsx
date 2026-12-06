@@ -7,14 +7,12 @@ import { DropzonePanel } from "@/components/upload/DropzonePanel";
 import { ApiError, predictSegmentation } from "@/services/api";
 import { validateImageFile } from "@/utils/validation";
 import type { AnalysisRecord } from "@/types/segmentation";
-import type { ApiStatus } from "@/hooks/useApiHealth";
 
 interface AnalyzePageProps {
-  apiStatus: ApiStatus;
   onAnalysisComplete: (record: AnalysisRecord) => void;
 }
 
-export function AnalyzePage({ apiStatus, onAnalysisComplete }: AnalyzePageProps) {
+export function AnalyzePage({ onAnalysisComplete }: AnalyzePageProps) {
   const navigate = useNavigate();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -110,7 +108,7 @@ export function AnalyzePage({ apiStatus, onAnalysisComplete }: AnalyzePageProps)
       if (err instanceof ApiError) {
         setApiError(err.message);
       } else {
-        setApiError("Unexpected error while communicating with the Modal segmentation API.");
+        setApiError("Unexpected error while analyzing the uploaded image.");
       }
     } finally {
       setIsSubmitting(false);
@@ -124,21 +122,9 @@ export function AnalyzePage({ apiStatus, onAnalysisComplete }: AnalyzePageProps)
           Analyze satellite imagery
         </h1>
         <p className="mt-1 text-[14px] text-[#a1a1a6]">
-          Upload an RGB overhead image to send it to the Modal GPU endpoint for ResNet18UNet segmentation.
+          Upload an RGB satellite or aerial image to generate land-use segmentation and pixel coverage percentages.
         </p>
       </div>
-
-      {apiStatus === "unconfigured" ? (
-        <div
-          role="alert"
-          className="flex items-start gap-2.5 rounded-[10px] border border-[rgba(245,166,35,0.3)] bg-[rgba(245,166,35,0.08)] px-4 py-3 text-[13px] text-[#ededed]"
-        >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#f5a623]" strokeWidth={1.5} />
-          <span>
-            VITE_API_BASE_URL is not configured. Set it in <code className="font-mono">frontend/.env</code> or Netlify environment variables before running inference.
-          </span>
-        </div>
-      ) : null}
 
       <DropzonePanel
         selectedFile={selectedFile}
@@ -154,9 +140,9 @@ export function AnalyzePage({ apiStatus, onAnalysisComplete }: AnalyzePageProps)
       <Card>
         <CardHeader>
           <div>
-            <h2 className="text-[15px] font-medium text-[#ededed]">Inference parameters</h2>
+            <h2 className="text-[15px] font-medium text-[#ededed]">Display options</h2>
             <p className="text-[12px] text-[#85858b]">
-              Input is automatically converted to RGB and resized to 512 × 512 during inference.
+              Adjust how strongly the segmentation colors blend over the original image.
             </p>
           </div>
         </CardHeader>
@@ -190,7 +176,7 @@ export function AnalyzePage({ apiStatus, onAnalysisComplete }: AnalyzePageProps)
             {isSubmitting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
-                Running Modal GPU inference...
+                Analyzing image...
               </>
             ) : (
               <>
@@ -204,7 +190,7 @@ export function AnalyzePage({ apiStatus, onAnalysisComplete }: AnalyzePageProps)
 
       {isSubmitting ? (
         <p className="text-[13px] text-[#85858b]">
-          Sending image to Modal. If the GPU container scaled to zero after idle time, cold startup typically completes within 15–30 seconds.
+          Processing your image. The first request after an idle period can take 15–30 seconds while the server warms up.
         </p>
       ) : null}
 
