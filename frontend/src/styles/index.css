@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #141415;
+    color: #ededed;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #141415;
+    color: #ededed;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature orbital reticle lines for telemetry frames */
+.reticle-grid {
+  background-image:
+    linear-gradient(to right, rgba(237, 237, 237, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 237, 237, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: pageEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

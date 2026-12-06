@@ -1,0 +1,14 @@
+{
+  "best_val_miou": 0.6020885201199483,
+  "best_epoch": 9,
+  "validation_pixel_accuracy": 0.7628405578599061,
+  "class_names": [
+    "Background",
+    "Building",
+    "Road",
+    "Water",
+    "Barren",
+    "Forest",
+    "Agriculture"
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "loveda_urban_sample",
+    "label": "Urban District (LoveDA Val #3514)",
+    "original_url": "/examples/loveda_urban_sample_original.png",
+    "segmentation_url": "/examples/loveda_urban_sample_segmentation.png",
+    "overlay_url": "/examples/loveda_urban_sample_overlay.png",
+    "dimensions": {
+      "width": 1024,
+      "height": 1024,
+      "total_pixels": 1048576,
+      "valid_pixels": 1048576
+    },
+    "inference_time_ms": 731.66,
+    "class_breakdown": [
+      {
+        "id": 0,
+        "name": "Background",
+        "color": "#333333",
+        "pixel_count": 638820,
+        "percentage": 60.92
+      },
+      {
+        "id": 1,
+        "name": "Building",
+        "color": "#E53935",
+        "pixel_count": 6772,
+        "percentage": 0.65
+      },
+      {
+        "id": 2,
+        "name": "Road",
+        "color": "#FF9800",
+        "pixel_count": 52469,
+        "percentage": 5.0
+      },
+      {
+        "id": 3,
+        "name": "Water",
+        "color": "#2196F3",
+        "pixel_count": 83940,
+        "percentage": 8.01
+      },
+      {
+        "id": 4,
+        "name": "Barren",
+        "color": "#C2A36B",
+        "pixel_count": 95808,
+        "percentage": 9.14
+      },
+      {
+        "id": 5,
+        "name": "Forest",
+        "color": "#228B22",
+        "pixel_count": 170767,
+        "percentage": 16.29
+      },
+      {
+        "id": 6,
+        "name": "Agriculture",
+        "color": "#A8D86E",
+        "pixel_count": 0,
+        "percentage": 0.0
+      }
+    ]
+  },
+  {
+    "id": "loveda_rural_sample",
+    "label": "Rural Watershed (LoveDA Val #2522)",
+    "original_url": "/examples/loveda_rural_sample_original.png",
+    "segmentation_url": "/examples/loveda_rural_sample_segmentation.png",
+    "overlay_url": "/examples/loveda_rural_sample_overlay.png",
+    "dimensions": {
+      "width": 1024,
+      "height": 1024,
+      "total_pixels": 1048576,
+      "valid_pixels": 1048576
+    },
+    "inference_time_ms": 789.06,
+    "class_breakdown": [
+      {
+        "id": 0,
+        "name": "Background",
+        "color": "#333333",
+        "pixel_count": 786417,
+        "percentage": 75.0
+      },
+      {
+        "id": 1,
+        "name": "Building",
+        "color": "#E53935",
+        "pixel_count": 84970,
+        "percentage": 8.1
+      },
+      {
+        "id": 2,
+        "name": "Road",
+        "color": "#FF9800",
+        "pixel_count": 87057,
+        "percentage": 8.3
+      },
+      {
+        "id": 3,
+        "name": "Water",
+        "color": "#2196F3",
+        "pixel_count": 78064,
+        "percentage": 7.44
+      },
+      {
+        "id": 4,
+        "name": "Barren",
+        "color": "#C2A36B",
+        "pixel_count": 12068,
+        "percentage": 1.15
+      },
+      {
+        "id": 5,
+        "name": "Forest",
+        "color": "#228B22",
+        "pixel_count": 0,
+        "percentage": 0.0
+      },
+      {
+        "id": 6,
+        "name": "Agriculture",
+        "color": "#A8D86E",
+        "pixel_count": 0,
+        "percentage": 0.0
+      }
+    ]
+  }
+]

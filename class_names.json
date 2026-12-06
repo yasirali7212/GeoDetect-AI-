@@ -1,0 +1,21 @@
+{
+  "classes": [
+    "Background",
+    "Building",
+    "Road",
+    "Water",
+    "Barren",
+    "Forest",
+    "Agriculture"
+  ],
+  "colors": [
+    "#333333",
+    "#E53935",
+    "#FF9800",
+    "#2196F3",
+    "#C2A36B",
+    "#228B22",
+    "#A8D86E"
+  ],
+  "ignore_index": 7
+}
