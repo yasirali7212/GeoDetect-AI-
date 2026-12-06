@@ -23,6 +23,7 @@ CONTAINER_APP_DIR = "/app"
 CONTAINER_CHECKPOINT_PATH = "/app/weights/geodetect_loveda_unet_best.pth"
 
 DEFAULT_ALLOWED_ORIGINS = [
+    "https://geodetectaisystem.netlify.app",
     "https://geodetect-ai.netlify.app",
     "http://localhost:5173",
     "http://127.0.0.1:5173",

@@ -1,6 +1,6 @@
 import type { HealthResponse, PredictionResponse } from "@/types/segmentation";
 
-const HEALTH_TIMEOUT_MS = 20_000;
+const HEALTH_TIMEOUT_MS = 45_000;
 const PREDICT_TIMEOUT_MS = 120_000;
 
 export class ApiError extends Error {

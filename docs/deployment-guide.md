@@ -42,7 +42,7 @@ curl -sS -X POST "https://yasiralikhanjee--geodetect-ai-api.us-east.modal.run/pr
 
 ### Configuring Allowed CORS Origins
 
-`backend/modal/app.py` restricts CORS origins to `https://geodetect-ai.netlify.app`, `http://localhost:5173`, and `http://127.0.0.1:5173` by default. To change allowed domains without editing code, create a Modal Secret named `geodetect-cors` containing `GEODETECT_ALLOWED_ORIGINS=https://your-site.netlify.app` and pass `secrets=[modal.Secret.from_name("geodetect-cors")]` to `@app.cls(...)`.
+`backend/modal/app.py` restricts CORS origins to `https://geodetectaisystem.netlify.app`, `https://geodetect-ai.netlify.app`, `http://localhost:5173`, and `http://127.0.0.1:5173` by default. To change allowed domains without editing code, create a Modal Secret named `geodetect-cors` containing `GEODETECT_ALLOWED_ORIGINS=https://your-site.netlify.app` and pass `secrets=[modal.Secret.from_name("geodetect-cors")]` to `@app.cls(...)`.
 
 ## 2. Netlify Frontend Deployment
 

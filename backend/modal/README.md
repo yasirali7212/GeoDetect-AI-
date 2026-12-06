@@ -43,6 +43,7 @@ python -m modal deploy backend/modal/app.py
 
 By default, CORS allows:
 
+- `https://geodetectaisystem.netlify.app`
 - `https://geodetect-ai.netlify.app`
 - `http://localhost:5173`
 - `http://127.0.0.1:5173`
